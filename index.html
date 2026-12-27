@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV Spark</title>
+<meta name="claude:search" content="A CV and resume builder with a template gallery, live editor, style customizer and PDF export. Fill a step-by-step form and watch the CV update. Bright, clean coral and purple design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mu:#475569;--bd:#cbd5e1;--cta:#c2361f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#151d2f;--tx:#f1f5f9;--mu:#b6c2d4;--bd:#334155;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1120;--card:#151d2f;--tx:#f1f5f9;--mu:#b6c2d4;--bd:#334155;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:9;background:var(--card);border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;align-items:center}
+nav b{margin-right:auto;font-size:20px}
+a,button,input,textarea,select{font:inherit;color:inherit}
+nav a,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:10px;text-decoration:none;border:1px solid transparent;cursor:pointer;background:none;transition:.2s}
+nav a[aria-current]{border-color:var(--cta);font-weight:700}
+.btn{border-color:var(--bd);background:var(--card);font-weight:700}
+.cta{background:var(--cta);border-color:var(--cta);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+main{max-width:1200px;margin:auto;padding:24px 16px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.15;background:linear-gradient(90deg,#4f46e5,#a855f7,#f0654a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin-bottom:16px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px}
+.scene{padding:64px 0}
+.num{display:inline-block;font-weight:800;font-size:24px;color:var(--cta);background:var(--card);padding:6px 16px;border-radius:12px;box-shadow:0 4px 16px #0002;margin-bottom:12px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+input,textarea,select{width:100%;min-height:44px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+small{color:var(--mu);display:block}
+.paper{background:#fff;color:#0f172a;aspect-ratio:210/297;box-shadow:0 8px 32px #0003;font-size:var(--fs,13px);overflow-wrap:anywhere;--c:#c2361f}
+.paper h3{font-size:2em;line-height:1.2}
+.paper h4{color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;border-bottom:1px solid #cbd5e1}
+.paper p{white-space:pre-line}
+.in{padding:28px}
+.paper img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.modern{display:grid;grid-template-columns:34% 66%}
+.modern aside{background:#1e293b;color:#fff;padding:20px}
+.modern aside h4{color:#fff}
+.professional header{background:var(--c);color:#fff;padding:28px}
+.fresher .in{border-left:12px solid var(--c);min-height:100%}
+.thumb{font-size:6px;pointer-events:none}
+.thumb .in,.thumb aside,.thumb header{padding:10px}
+.thumb img{width:28px;height:28px}
+.ring{width:160px;height:160px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(#0d9488 calc(var(--p)*1%),var(--bd) 0)}
+.ring span{width:132px;height:132px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:36px;font-weight:800}
+.dot{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);cursor:pointer}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--tx)}
+#print{display:none}
+@page{size:A4;margin:0}
+@media print{:root{padding:0}nav,main{display:none}#print{display:block}#print .paper{box-shadow:none;aspect-ratio:auto;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}h4{break-after:avoid}.it{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><b>✦ CV Spark</b><a href="#home">Home</a><a href="#templates">Templates</a><a href="#editor">Editor</a><a href="#style">Style</a><a href="#export">Export</a></nav>
+<main id="app"></main>
+<div id="print"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const blank=()=>({f:{},l:{edu:[],exp:[],proj:[],cert:[]},order:['summary','exp','edu','skills','proj','cert','languages','references'],tpl:'modern',color:'#c2361f',size:13});
+const demo={f:{name:'Ayesha Khan',title:'Graphic Designer',email:'ayesha@example.com',phone:'+00 000 0000000',city:'Your City',summary:'Creative designer who turns ideas into clear, attractive visuals.',skills:'Illustrator, Photoshop, Figma',languages:'Urdu, English'},l:{edu:[{t:'BS Design',o:'Example University',y:'2022 – 2026'}],exp:[{t:'Design Intern',o:'Example Studio',y:'2026',x:'Designed social media posts and brochures.'}],proj:[],cert:[]}};
+let d=blank();
+try{d=Object.assign(d,JSON.parse(localStorage.getItem('cvspark'))||{})}catch(e){}
+const save=()=>{let m='Saved ✓';try{localStorage.setItem('cvspark',JSON.stringify(d))}catch(e){m='Could not save in this browser'}const s=$('#saved');if(s)s.textContent=m};
+const T={summary:'Summary',exp:'Experience',edu:'Education',skills:'Skills',proj:'Projects',cert:'Certificates',languages:'Languages',references:'References'};
+function sec(k,s){const v=s.l[k]?s.l[k].filter(i=>i.t||i.o).map(i=>`<div class="it"><b>${esc(i.t)}</b><div>${esc(i.o)} ${i.y?'| '+esc(i.y):''}</div><p>${esc(i.x)}</p></div>`).join(''):s.f[k]&&`<p>${esc(s.f[k])}</p>`;return v?`<h4>${T[k]}</h4>${v}`:''}
+function cv(s=d,t=d.tpl){const f=s.f,o=d.order,img=f.photo&&t!='simple'?`<img alt="Profile photo" src="${f.photo}">`:'',head=`<h3>${esc(f.name||'Your Name')}</h3><div>${esc(f.title)}</div>`,con=[f.email,f.phone,f.city].filter(Boolean).map(esc),st=`style="--c:${d.color};--fs:${d.size}px"`;
+if(t=='modern'){const side=['skills','languages'];return `<div class="paper modern" ${st}><aside>${img}<h4>Contact</h4>${con.join('<br>')}${side.map(k=>sec(k,s)).join('')}</aside><div class="in">${head}${o.filter(k=>!side.includes(k)).map(k=>sec(k,s)).join('')}</div></div>`}
+const top=`${img}${head}<div>${con.join(' | ')}</div>`,body=o.map(k=>sec(k,s)).join('');
+return t=='professional'?`<div class="paper professional" ${st}><header>${top}</header><div class="in">${body}</div></div>`:`<div class="paper ${t}" ${t=='simple'?`style="--c:#0f172a;--fs:${d.size}px"`:st}><div class="in">${top}${body}</div></div>`}
+const score=()=>{const c=[['name',d.f.name],['job title',d.f.title],['email',d.f.email],['phone',d.f.phone],['summary',d.f.summary],['education',d.l.edu.length],['experience or project',d.l.exp.length+d.l.proj.length],['skills',d.f.skills]];const miss=c.filter(x=>!x[1]).map(x=>x[0]);return{p:Math.round((8-miss.length)/8*100),miss}};
+const names={simple:'ATS Simple',modern:'Modern',professional:'Professional',fresher:'Fresher'};
+const steps=['Personal','Summary','Education','Experience','Skills','Projects','Certificates','Languages','References'];
+let step=0,tab='edit';
+const field=(k,label,hint,area)=>`<label for="${k}">${label}</label>${area?`<textarea id="${k}" data-f="${k}" rows="5" placeholder="${hint}">${esc(d.f[k])}</textarea>`:`<input id="${k}" data-f="${k}" placeholder="${hint}" value="${esc(d.f[k])}">`}`;
+function list(k){return d.l[k].map((it,i)=>`<div class="box" style="margin-top:12px">${[['t','Title','e.g. Sales Assistant'],['o','Organization','e.g. company or school'],['y','Dates','e.g. 2024 – 2026'],['x','Details','What did you do or achieve?']].map(([p,l,h])=>`<label for="${k+i+p}">${l}</label><input id="${k+i+p}" data-l="${k}" data-i="${i}" data-p="${p}" placeholder="${h}" value="${esc(it[p])}">`).join('')}<div class="row"><button class="btn" data-a="up" data-k="${k}" data-i="${i}">↑ Up</button><button class="btn" data-a="down" data-k="${k}" data-i="${i}">↓ Down</button><button class="btn" data-a="del" data-k="${k}" data-i="${i}">Remove</button></div></div>`).join('')+`<div class="row"><button class="btn" data-a="add" data-k="${k}">+ Add entry</button></div>`}
+function form(){return[
+()=>field('name','Full name','e.g. Ali Raza')+field('title','Job title','e.g. Junior Accountant')+field('email','Email','name@example.com')+field('phone','Phone','Your number')+field('city','City','Your city')+'<label for="photo">Photo (optional)</label><input id="photo" type="file" accept="image/*">',
+()=>field('summary','Summary','2–3 lines: who you are, your strength, your goal',1),
+()=>list('edu'),()=>list('exp'),
+()=>field('skills','Skills','e.g. MS Excel, Communication',1),
+()=>list('proj'),()=>list('cert'),
+()=>field('languages','Languages','e.g. Urdu, English'),
+()=>field('references','References','e.g. Available on request',1)][step]()}
+const live=()=>{const p=$('#prev');if(p)p.innerHTML=cv();$('#print').innerHTML=cv();const s=$('#score');if(s)s.textContent=score().p+'% complete'};
+const scene=(n,h,txt,go,art)=>`<section class="scene two"><div><span class="num">${n}</span><h2>${h}</h2><p>${txt}</p><div class="row"><a class="btn cta" href="#${go}">Open ${h}</a></div></div>${art}</section>`;
+const mini=t=>`<div class="thumb">${cv(demo,t)}</div>`;
+const views={
+home:()=>`<section class="scene two"><div><h1>Build Your Dream Resume in Minutes</h1><p style="margin:16px 0">Pick a template, fill simple steps and watch your CV appear. Your data stays in your browser.</p><a class="btn cta" href="#editor">Create My CV — It’s Free</a></div><div style="max-width:360px;width:100%;margin:auto;transform:rotate(-4deg);font-size:9px">${cv(demo,'modern')}</div></section>
+<h2>How it works</h2><div class="grid">${['Choose a template','Fill in your details','Download your PDF'].map((x,i)=>`<div class="box"><span class="num">${i+1}</span><h3>${x}</h3></div>`).join('')}</div>
+${scene('02','Template Gallery','Four layouts for different jobs, from ATS-safe to modern.','templates',`<div class="grid" style="grid-template-columns:1fr 1fr">${mini('professional')}${mini('fresher')}</div>`)}
+${scene('03','Live CV Editor','Type on one side and see the A4 page update at once.','editor',`<div style="max-width:340px">${mini('modern')}</div>`)}
+${scene('04','Style Customizer','Change color, font size, template and section order without losing anything.','style','<div class="box row">'+['#c2361f','#0f766e','#1d4ed8','#6d28d9'].map(c=>`<span class="dot" style="background:${c}"></span>`).join('')+'</div>')}
+${scene('05','Export & Download','Check your completeness score, then save as PDF.','export','<div class="ring" style="--p:100"><span>PDF</span></div>')}
+<h2>Questions</h2>${[['Is it free?','Yes, this version has no payment or login.'],['Where is my data?','Only in this browser. “Clear my data” removes it.'],['Is it ATS-friendly?','Use ATS Simple: one column, standard headings, no photo or graphics. No template can guarantee a result.']].map(q=>`<details class="box" style="margin-bottom:8px"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}<footer class="scene"><small>CV Spark · Your CV, your data.</small></footer>`,
+templates:()=>`<h2>Template Gallery</h2><div class="grid">${Object.keys(names).map(t=>`<div class="box">${mini(t)}<div class="row"><button class="btn ${d.tpl==t?'cta':''}" data-a="tpl" data-k="${t}">Use ${names[t]}</button></div></div>`).join('')}</div>`,
+editor:()=>`<h2>Live CV Editor</h2><div class="row"><button class="btn" data-a="tab" data-k="edit">Edit</button><button class="btn" data-a="tab" data-k="prev">Preview</button><b id="score">${score().p}% complete</b><small id="saved"></small></div><div class="two" style="margin-top:16px"><div class="box" id="ed"><label for="step">Step ${step+1} of 9</label><progress max="9" value="${step+1}" style="width:100%"></progress><select id="step">${steps.map((s,i)=>`<option value="${i}" ${i==step?'selected':''}>${s}</option>`).join('')}</select>${form()}<div class="row"><button class="btn" data-a="go" data-k="-1">Back</button>${step<8?'<button class="btn cta" data-a="go" data-k="1">Next</button>':'<a class="btn cta" href="#export">Finish</a>'}<button class="btn" data-a="clear">Clear my data</button></div></div><div id="prev">${cv()}</div></div>`,
+style:()=>`<h2>Style Customizer</h2><div class="two"><div class="box"><b>Color</b><div class="row">${[['#c2361f','Coral'],['#0f766e','Teal'],['#1d4ed8','Blue'],['#6d28d9','Purple'],['#15803d','Green'],['#be185d','Pink']].map(([c,n])=>`<button class="dot" style="background:${c}" aria-label="${n}" aria-pressed="${d.color==c}" data-a="color" data-k="${c}"></button>`).join('')}</div><label for="tpl">Template</label><select id="tpl">${Object.keys(names).map(t=>`<option value="${t}" ${d.tpl==t?'selected':''}>${names[t]}</option>`).join('')}</select><label for="size">Font size</label><input id="size" type="range" min="11" max="16" value="${d.size}"><label>Section order</label>${d.order.map((k,i)=>`<div class="row"><span style="flex:1">${T[k]}</span><button class="btn" aria-label="Move ${T[k]} up" data-a="sup" data-k="${i}">↑</button><button class="btn" aria-label="Move ${T[k]} down" data-a="sdn" data-k="${i}">↓</button></div>`).join('')}</div><div id="prev">${cv()}</div></div>`,
+export:()=>{const s=score(),host=!/claude/.test(location.hostname);return`<h2>Export &amp; Download</h2><div class="two"><div class="box" style="text-align:center"><div class="ring" style="--p:${s.p}"><span>${s.p}%</span></div><b>CV completeness</b><p>${s.miss.length?'Still missing: '+s.miss.join(', '):'Ready to send!'}</p>${host?'<div class="row" style="justify-content:center"><button class="btn cta" data-a="pdf">Download PDF</button></div>':'<p>To save your PDF, use <b>Export → PDF</b> in this page’s menu.</p>'}</div><div id="prev">${cv()}</div></div>`}};
+const swap=(a,i,j)=>{if(a[j]!==undefined)[a[i],a[j]]=[a[j],a[i]]};
+function render(){const v=views[location.hash.slice(1)]?location.hash.slice(1):'home';app.innerHTML=views[v]();document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#print').innerHTML=cv();tabs()}
+function tabs(){const e=$('#ed'),p=$('#prev'),m=innerWidth<880;document.querySelectorAll('[data-a=tab]').forEach(b=>{b.hidden=!m;b.classList.toggle('cta',b.dataset.k==tab)});if(e){e.hidden=m&&tab!='edit';p.hidden=m&&tab!='prev'}}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k}=b.dataset,i=+b.dataset.i;
+if(a=='pdf')return window['print']();
+if(a=='tab'){tab=k;return tabs()}
+if(a=='go')step=Math.max(0,Math.min(8,step+ +k));
+if(a=='add')d.l[k].push({});
+if(a=='del')d.l[k].splice(i,1);
+if(a=='up')swap(d.l[k],i,i-1);
+if(a=='down')swap(d.l[k],i,i+1);
+if(a=='sup')swap(d.order,+k,k-1);
+if(a=='sdn')swap(d.order,+k,+k+1);
+if(a=='color')d.color=k;
+if(a=='tpl'){d.tpl=k;save();location.hash='editor';return}
+if(a=='clear'){if(b.textContent!='Tap again to erase'){b.textContent='Tap again to erase';return}d=blank();step=0}
+save();render()});
+app.addEventListener('input',e=>{const t=e.target,x=t.dataset;
+if(x.f)d.f[x.f]=t.value;else if(x.l)d.l[x.l][x.i][x.p]=t.value;else if(t.id=='size')d.size=+t.value;else return;save();live()});
+app.addEventListener('change',e=>{const t=e.target;
+if(t.id=='step'){step=+t.value;render()}
+if(t.id=='tpl'){d.tpl=t.value;save();render()}
+if(t.id=='photo'&&t.files[0]){const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,200,200);d.f.photo=c.toDataURL('image/jpeg',.8);save();live()};im.src=URL.createObjectURL(t.files[0])}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});addEventListener('resize',tabs);render();
+</script>
+</body>
+</html>
