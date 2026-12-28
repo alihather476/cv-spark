@@ -21,7 +21,7 @@ nav a[aria-current]{border-color:var(--cta);font-weight:700}
 .cta{background:var(--cta);border-color:var(--cta);color:#fff}
 .btn:hover{transform:translateY(-1px)}
 :focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
-main{max-width:1200px;margin:auto;padding:24px 16px}
+main{max-width:100%;width:100%;margin:0 auto;padding:24px clamp(12px,3vw,32px);box-sizing:border-box}
 h1{font-size:clamp(32px,6vw,58px);line-height:1.15;background:linear-gradient(90deg,#4f46e5,#a855f7,#f0654a);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:28px;margin-bottom:16px}
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
